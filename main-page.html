@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeyHealth</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url(back-ground.png);
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            text-align: left;
+        }
+        h1 {
+            font-size: 48px;
+            font-family: monospace;
+            color: #2977D5;
+            margin-left: -20%;
+            letter-spacing: 2px;
+
+        }
+        p {
+            font-size: 16px;
+            font-family: 'Arial Narrow';
+            color: #252525;
+            margin-left: -20%;
+        }
+        .word::before {
+            content: "Hey";
+            color: #00296D;
+        }
+        a {
+            text-decoration: none;
+        }
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            margin-top: 30px;
+        }
+        .button {
+            padding: 15px 30px;
+            font-size: 18px;
+            font-family: monospace;
+            background-color: #007bff;
+            width: fit-content;
+            height: fit-content;
+            border: 20px;
+            margin:20px;
+            margin-left: -20%;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .button:hover {
+            background-color: #0056b3;
+        }
+        .animation-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+        .animation {
+            width: 100px;
+            height: 100px;
+            background-color: #007bff;
+            border-radius: 50%;
+            animation: bounce 1.5s infinite alternate;
+            background-image: url(login.png);
+            background-size: cover;
+        }
+        @keyframes bounce {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-20px);
+            }
+        }
+    </style>
+</head><link rel="stylesheet" href="poppins-font.css">
+<body>
+    <div class="container">
+        <p>Trinabh Mitra</p>
+        <h1 class="word">Health</h1>
+        <p>This is student project not affiliated with any health institute <br> in real life made by Trinabh Mitra</p>
+        <div class="button-container">
+            <a href="consult-doctor.html" class="button">Consult a Doctor</a>
+            <a href="your-diet.html" class="button">Your Diet Plan</a>
+            <a href="stores-search.html" class="button">Medical Stores Near Me</a>
+        </div>
+        <div class="animation-container">
+            <a href="login_page.html">
+            <div class="animation"></div>
+        </div></div></a>
+    </div>
+</body>
+</html>

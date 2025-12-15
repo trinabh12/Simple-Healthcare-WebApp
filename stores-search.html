@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Stores Near Me</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url(background3.png);
+            background-size: cover;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+            text-align: center;
+        }
+        h1 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 30px;
+            text-align: left;
+        }
+        .store {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Medical Stores Near Me</h1>
+        
+        <div class="input-group">
+            <label for="location">Enter Your Current Location:</label>
+            <input type="text" id="location" placeholder="Your Location">
+        </div>
+        
+        <button class="button" onclick="searchStores()">Look for Stores Nearby</button>
+        
+        <div class="result" id="storeResults">
+            <!--results displayed here -->
+        </div>
+    </div>
+
+    <script>
+        function searchStores() {
+            var location = document.getElementById("location").value;
+
+            var mockStores = [
+                { name: "Medical Store 1", distance: "0.5 miles" },
+                { name: "Medical Store 2", distance: "1.2 miles" },
+                { name: "Medical Store 3", distance: "1.5 miles" },
+                { name: "Medical Store 4", distance: "2.0 miles" },
+                { name: "Medical Store 5", distance: "2.5 miles" },
+                { name: "Medical Store 6", distance: "3.0 miles" },
+                { name: "Medical Store 7", distance: "3.5 miles" }
+            ];
+
+            var storeResults = document.getElementById("storeResults");
+            storeResults.innerHTML = "<h2>Medical Stores Nearby:</h2>";
+            mockStores.forEach(function(store) {
+                var storeElement = document.createElement("div");
+                storeElement.classList.add("store");
+                storeElement.innerHTML = "<strong>" + store.name + "</strong> - Distance: " + store.distance;
+                storeResults.appendChild(storeElement);
+            });
+        }
+    </script>
+</body>
+</html>

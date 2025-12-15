@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consult with a Doctor</title>
+    <script src="jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url(background3.png);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-size: cover;
+        }
+        .form-container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .form-container h2 {
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .form-container form input[type="text"],
+        .form-container form input[type="email"],
+        .form-container form select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .form-container form input[type="submit"] {
+            width: 100%;
+            background-color: #007bff;
+            color: #fff;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .form-container form input[type="submit"]:hover {
+            background-color: #0056b3;
+        }
+        .error {
+            color: red;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Consult with a Doctor</h2>
+        <form id="consultationForm" action="main-page.html" method="post">
+            Name: <input type="text" id="name" name="name" placeholder="Your Name" required>
+            Age: <input type="number" id="age" name="age" placeholder="Your Age" required><br>
+            <br>
+            Consultation: <select id="consultationType" name="consultationType" required>
+                <option value="">Select Consultation Type</option>
+                <option value="regular">Regular Check-up</option>
+                <option value="ailment">Ailment</option>
+                <option value="diet">Plan diet with expert</option>
+            </select>
+            <span id="consultationTypeError" class="error"></span>
+            <input type="submit" value="Submit">
+        </form>
+    </div>
+
+    <script>
+        $(document).ready(function(){
+            $('#consultationForm').submit(function(e){
+                e.preventDefault();
+                
+                var name = $('#name').val();
+                var age = $('#age').val();
+                var consultationType = $('#consultationType').val();
+                var isValid = true;
+
+                if(consultationType === '') {
+                    $('#consultationTypeError').text('Please select a consultation type.');
+                    isValid = false;
+                } else {
+                    $('#consultationTypeError').text('');
+                }
+
+                if(isValid) {
+
+                    console.log("Name: " + name);
+                    console.log("Age: " + age);
+                    console.log("Consultation Type: " + consultationType);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

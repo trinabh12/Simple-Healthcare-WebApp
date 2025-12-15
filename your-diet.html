@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html ng-app="routineApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Routine</title>
+    <script src="angular.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: url(background3.png);
+            background-size: cover;
+        }
+        .container {
+            max-width: 800px;
+            margin: 50px auto;
+        }
+        h1 {
+            font-size: 36px;
+            color: #333;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .button:hover {
+            background-color: #0056b3;
+        }
+        .result {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body ng-controller="RoutineController">
+    <div class="container">
+        <h1>Your Routine</h1>
+        
+        <div class="input-group">
+            <label for="breakfast">Breakfast:</label>
+            <input type="text" id="breakfast" ng-model="routine.breakfast">
+        </div>
+        
+        <div class="input-group">
+            <label for="lunch">Lunch:</label>
+            <input type="text" id="lunch" ng-model="routine.lunch">
+        </div>
+        
+        <div class="input-group">
+            <label for="dinner">Dinner:</label>
+            <input type="text" id="dinner" ng-model="routine.dinner">
+        </div>
+        
+        <div class="input-group">
+            <label for="steps">Steps Walked:</label>
+            <input type="number" id="steps" ng-model="routine.steps">
+        </div>
+        
+        <div class="input-group">
+            <label for="gym-time">Time Spent in Gym (hours):</label>
+            <input type="number" id="gym-time" ng-model="routine.gymTime">
+        </div>
+        
+        <button class="button" ng-click="calculateCalories()">Calculate Calories</button>
+        
+        <div class="result" ng-if="calculated">
+            <h2>Calories Intake for the Day:</h2>
+            <p>Carbohydrate: {{ calories.carbohydrate }}g</p>
+            <p>Protein: {{ calories.protein }}g</p>
+            <p>Fat: {{ calories.fat }}g</p>
+            <p>Total Calories: {{ calories.total }} kcal</p>
+        </div>
+    </div>
+
+    <script>
+        angular.module('routineApp', [])
+        .controller('RoutineController', function($scope) {
+            $scope.routine = {
+                breakfast: '',
+                lunch: '',
+                dinner: '',
+                steps: 0,
+                gymTime: 0
+            };
+
+            $scope.calculated = false;
+
+            $scope.calculateCalories = function() {
+                // random calculation logic
+                var carbohydrate = 4 * ($scope.routine.breakfast.length + $scope.routine.lunch.length + $scope.routine.dinner.length) +
+                                    4 * $scope.routine.steps / 1000 +
+                                    9 * $scope.routine.gymTime;
+                var protein = 4 * ($scope.routine.breakfast.length + $scope.routine.lunch.length + $scope.routine.dinner.length) +
+                              4 * $scope.routine.steps / 1000 +
+                              4 * $scope.routine.gymTime;
+                var fat = 9 * ($scope.routine.breakfast.length + $scope.routine.lunch.length + $scope.routine.dinner.length);
+                var total = carbohydrate + protein + fat;
+
+                $scope.calories = {
+                    carbohydrate: carbohydrate.toFixed(2),
+                    protein: protein.toFixed(2),
+                    fat: fat.toFixed(2),
+                    total: total.toFixed(2)
+                };
+
+                $scope.calculated = true;
+            };
+        });
+    </script>
+</body>
+</html>
